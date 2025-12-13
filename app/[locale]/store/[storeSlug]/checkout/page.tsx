@@ -87,6 +87,7 @@ export default function CheckoutPage() {
             }));
             fetchData();
         }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [isLoaded, isSignedIn, storeSlug, isSeller]);
 
     const fetchData = async () => {

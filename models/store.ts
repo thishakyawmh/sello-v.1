@@ -124,7 +124,7 @@ const StoreSchema = new Schema<IStore>(
 );
 
 // Indexes for better query performance
-StoreSchema.index({ sellerId: 1 });
+// Note: sellerId already has index: true in the schema definition
 // StoreSchema.index({ slug: 1 }); // Already indexed by unique: true
 StoreSchema.index({ isActive: 1 });
 

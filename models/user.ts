@@ -66,7 +66,7 @@ const UserSchema = new Schema(
 );
 
 // Indexes for better query performance
-UserSchema.index({ id: 1 });
+// Note: id already has unique: true which creates an index
 UserSchema.index({ emailAddress: 1 });
 UserSchema.index({ 'plan.type': 1 });
 

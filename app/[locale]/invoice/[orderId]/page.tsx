@@ -58,6 +58,7 @@ export default function InvoicePage() {
 
     useEffect(() => {
         fetchInvoice();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [orderId]);
 
     const fetchInvoice = async () => {

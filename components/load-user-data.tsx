@@ -38,6 +38,7 @@ export default function LoadUserData() {
     if (isSignedIn) {
       fetchUserBillingData();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isSignedIn]);
 
   return (

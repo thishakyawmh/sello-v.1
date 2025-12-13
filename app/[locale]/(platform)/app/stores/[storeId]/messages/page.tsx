@@ -108,6 +108,7 @@ export default function StoreMessagesPage() {
     // Initial fetch
     useEffect(() => {
         fetchMessages();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     // Polling every 30 seconds
@@ -330,8 +331,8 @@ export default function StoreMessagesPage() {
                                             <div
                                                 key={index}
                                                 className={`p-3 rounded-lg ${reply.role === "seller"
-                                                        ? "bg-primary/10 ml-8"
-                                                        : "bg-muted mr-8"
+                                                    ? "bg-primary/10 ml-8"
+                                                    : "bg-muted mr-8"
                                                     }`}
                                             >
                                                 <div className="flex items-center gap-2 mb-1">
