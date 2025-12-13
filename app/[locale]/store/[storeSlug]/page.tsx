@@ -51,9 +51,9 @@ export default async function StorePage({ params }: PageProps) {
     }
 
     // Get the store owner's plan to determine if ads should be shown
-    let shouldShowAds = true; // Default to showing ads
-    if (store.userId) {
-        const storeOwner = await User.findOne({ id: store.userId }).lean() as any;
+    let shouldShowAds = true; // Default to showing ads (Free plan)
+    if (store.sellerId) {
+        const storeOwner = await User.findOne({ id: store.sellerId }).lean() as any;
         if (storeOwner?.plan?.type) {
             shouldShowAds = showsAds(storeOwner.plan.type as PlanType);
         }
