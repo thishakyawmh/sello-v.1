@@ -32,7 +32,6 @@ export default function LandingPage() {
         }
     }, [isLoaded, isSignedIn, user, router]);
 
-    // Determine dashboard link based on role
     const getDashboardLink = () => {
         const role = user?.publicMetadata?.role;
         if (role === 'admin') return '/admin';
@@ -146,7 +145,6 @@ export default function LandingPage() {
 
     return (
         <div className="min-h-screen bg-gradient-to-b from-background to-muted/20">
-            {/* Header */}
             <header className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50">
                 <div className="container mx-auto px-4 h-16 flex items-center justify-between">
                     <div className="flex items-center gap-2">
@@ -177,7 +175,6 @@ export default function LandingPage() {
                 </div>
             </header>
 
-            {/* Hero Section */}
             <section className="container mx-auto px-4 py-20 text-center relative overflow-hidden">
                 <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
                 <Badge className="mb-6 py-1.5 px-4 text-sm bg-primary/10 hover:bg-primary/20 text-primary border-primary/20 backdrop-blur-sm" variant="secondary">
@@ -219,7 +216,6 @@ export default function LandingPage() {
                     )}
                 </div>
 
-                {/* Hero Image */}
                 <div className="relative mx-auto max-w-5xl rounded-xl border bg-background/50 shadow-2xl backdrop-blur-sm p-2">
                     <div className="rounded-lg overflow-hidden border bg-background">
                         <img
@@ -235,7 +231,6 @@ export default function LandingPage() {
                 </p>
             </section>
 
-            {/* Features Section */}
             <section className="container mx-auto px-4 py-20">
                 <div className="text-center mb-16">
                     <h2 className="text-4xl font-bold mb-4">Everything You Need to Succeed</h2>
@@ -258,7 +253,6 @@ export default function LandingPage() {
                 </div>
             </section>
 
-            {/* Pricing Section */}
             <section className="container mx-auto px-4 py-20 bg-muted/30 rounded-3xl">
                 <div className="text-center mb-16">
                     <h2 className="text-4xl font-bold mb-4">Simple, Transparent Pricing</h2>
@@ -318,7 +312,6 @@ export default function LandingPage() {
                 </div>
             </section>
 
-            {/* CTA Section */}
             <section className="container mx-auto px-4 py-20 text-center">
                 <div className="max-w-3xl mx-auto bg-gradient-to-r from-primary/10 to-primary/5 rounded-3xl p-12">
                     <h2 className="text-4xl font-bold mb-4">Ready to Light Up Your Store?</h2>
@@ -334,7 +327,6 @@ export default function LandingPage() {
                 </div>
             </section>
 
-            {/* Footer */}
             <footer className="border-t py-12 bg-muted/20">
                 <div className="container mx-auto px-4">
                     <div className="flex flex-col md:flex-row justify-between items-center gap-4">
