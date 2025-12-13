@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { useRouter, useParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -59,11 +59,7 @@ export default function CustomerDetailPage() {
     const [orders, setOrders] = useState<Order[]>([]);
     const [loading, setLoading] = useState(true);
 
-    useEffect(() => {
-        fetchCustomerData();
-    }, [customerId]);
-
-    const fetchCustomerData = async () => {
+    const fetchCustomerData = useCallback(async () => {
         try {
             // Fetch customer details
             const customerRes = await fetch(`/api/stores/${storeId}/customers/${customerId}`);
@@ -90,7 +86,11 @@ export default function CustomerDetailPage() {
         } finally {
             setLoading(false);
         }
-    };
+    }, [storeId, customerId, router]);
+
+    useEffect(() => {
+        fetchCustomerData();
+    }, [fetchCustomerData]);
 
     if (loading) {
         return (

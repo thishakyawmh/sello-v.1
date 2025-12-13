@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { useRouter, useParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -43,11 +43,7 @@ export default function CustomersPage() {
     const [searchQuery, setSearchQuery] = useState("");
     const [deleting, setDeleting] = useState<string | null>(null);
 
-    useEffect(() => {
-        fetchCustomers();
-    }, [storeId, searchQuery]);
-
-    const fetchCustomers = async () => {
+    const fetchCustomers = useCallback(async () => {
         try {
             let url = `/api/stores/${storeId}/customers`;
             if (searchQuery) {
@@ -66,7 +62,11 @@ export default function CustomersPage() {
         } finally {
             setLoading(false);
         }
-    };
+    }, [storeId, searchQuery]);
+
+    useEffect(() => {
+        fetchCustomers();
+    }, [fetchCustomers]);
 
     const handleDelete = async (customerId: string) => {
         if (!confirm("Are you sure you want to delete this customer?")) return;
