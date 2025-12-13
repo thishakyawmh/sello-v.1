@@ -1,0 +1,113 @@
+# Sello - E-Commerce Platform
+
+A complete e-commerce platform for sellers to create online stores, manage products, process orders, and integrate with delivery partners.
+
+## Features
+
+- **Multi-Store Management** - Create and manage multiple online stores
+- **Product Management** - Add products with variants, images, and categories
+- **Order Processing** - Built-in order management with status tracking
+- **Delivery Integration** - 3rd party delivery partners (PickMe Flash, Koombiyo, etc.)
+- **Customer Management** - Track customers and their order history
+- **Analytics Dashboard** - Revenue, orders, and performance insights
+- **Billing Plans** - Free, Starter, Business, and Enterprise tiers
+- **Admin Panel** - Platform administration and user management
+- **Authentication** - Clerk-powered user authentication
+- **Responsive Design** - Mobile-first approach
+
+## Tech Stack
+
+- **Framework**: Next.js 15
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **UI Components**: Radix UI / shadcn/ui
+- **Database**: MongoDB with Mongoose
+- **Authentication**: Clerk
+- **File Uploads**: UploadThing
+- **Email**: Resend
+
+## Quick Start
+
+### 1. Install dependencies
+
+```bash
+npm install
+```
+
+### 2. Configure environment variables
+
+Create a `.env` file with the following:
+
+```env
+# Database
+MONGO_URI=your_mongodb_connection_string
+
+# Authentication (Clerk)
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=your_clerk_publishable_key
+CLERK_SECRET_KEY=your_clerk_secret_key
+CLERK_WEBHOOK_SIGNING_SECRET=your_webhook_secret
+
+# File Uploads (UploadThing)
+UPLOADTHING_SECRET=your_uploadthing_secret
+UPLOADTHING_APP_ID=your_app_id
+
+# Email (Resend)
+RESEND_API_KEY=your_resend_api_key
+EMAIL_FROM=Your App <noreply@yourdomain.com>
+```
+
+### 3. Run the development server
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## Project Structure
+
+```
+├── app/                    # Next.js app directory
+│   ├── [locale]/          # Internationalized routes
+│   │   ├── (platform)/   # Seller dashboard
+│   │   ├── admin/        # Admin panel
+│   │   └── store/        # Public store pages
+│   └── api/               # API routes
+├── components/            # React components
+│   ├── ui/               # Base UI components  
+│   ├── admin/            # Admin components
+│   └── platform/         # Dashboard components
+├── lib/                   # Utilities and config
+│   └── config/           # App configuration
+├── models/               # Database models
+├── hooks/                # Custom React hooks
+└── types/                # TypeScript definitions
+```
+
+## Pricing Plans
+
+| Plan | Price | Stores | Products/Store | Features |
+|------|-------|--------|----------------|----------|
+| Free | $0 | 1 | 10 | WhatsApp ordering, Basic customization |
+| Starter | $9/mo | 5 | 50 | AI descriptions, Priority support |
+| Business | $29/mo | 100 | 1,000 | Order management, Analytics, Messaging |
+| Enterprise | $79/mo | Unlimited | Unlimited | 3rd party delivery, Advanced analytics |
+
+## Scripts
+
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run start` - Start production server
+- `npm run lint` - Run ESLint
+
+## Deployment
+
+Optimized for Vercel deployment:
+
+1. Connect repository to Vercel
+2. Add environment variables
+3. Deploy
+
+## License
+
+MIT License

@@ -1,0 +1,30 @@
+{
+  "GuestHeader": {
+    "Home": "Home",
+    "Blog": "Blog",
+    "SignIn": "SignIn",
+    "SignUp": "SignUp",
+    "Pricing": "Pricing"
+  },
+  "GuestFooter": {
+    "Description": "Light Up Your Online Store",
+    "BottomText": "© 2025 Sello. All rights reserved.",
+    "Links": {
+      "Title": "Links",
+      "Sign In": "Sign In",
+      "Dashboard": "Dashboard",
+      "Support": "Support"
+    },
+    "Legal": {
+      "Title": "Legal",
+      "Terms of Services": "Terms of services",
+      "Privacy Policy": "Privacy Policy"
+    },
+    "More": {
+      "Title": "More",
+      "Sign In": "Sign In",
+      "Dashboard": "Dashboard",
+      "Support": "Support"
+    }
+  }
+}
