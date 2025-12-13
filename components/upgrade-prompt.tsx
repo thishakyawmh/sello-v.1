@@ -118,7 +118,7 @@ export function UpgradePrompt({
                                 <div className="flex items-center justify-between">
                                     <div className="flex items-center gap-2">
                                         <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-primary">
-                                            {planIcons[suggestedPlan]}
+                                            {planIcons[suggestedPlan!]}
                                         </div>
                                         <div>
                                             <p className="font-semibold">{suggestedPlanInfo.name}</p>
