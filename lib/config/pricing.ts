@@ -289,7 +289,12 @@ export function showsAds(planType: PlanType): boolean {
 export const Credits = {
   freeCredits: 10,
   perCreditPrice: "0.12",
-  plans: [],
+  plans: [] as {
+    title: string;
+    price: string;
+    priceId: string;
+    variantId: string;
+  }[],
 };
 
 export const isUsedCredits = false;

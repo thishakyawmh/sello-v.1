@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { useRouter, useParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -36,11 +36,9 @@ export default function EditProductPage() {
     const canUseAI = hasAIDescription(userPlan);
     const planInfo = getPlanDisplayInfo(userPlan);
 
-    useEffect(() => {
-        fetchData();
-    }, [productId]);
 
-    const fetchData = async () => {
+
+    const fetchData = useCallback(async () => {
         try {
             // Fetch product and plan in parallel
             const [productRes, planRes] = await Promise.all([
@@ -80,7 +78,11 @@ export default function EditProductPage() {
         } finally {
             setLoading(false);
         }
-    };
+    }, [storeId, productId, router]);
+
+    useEffect(() => {
+        fetchData();
+    }, [fetchData]);
 
     const handleImageChange = (urls: string | string[]) => {
         const newImages = Array.isArray(urls) ? urls : [urls];

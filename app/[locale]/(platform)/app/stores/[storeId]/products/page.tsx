@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { useRouter, useParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -36,9 +36,7 @@ export default function ProductsPage() {
     const [searchQuery, setSearchQuery] = useState("");
     const [deleting, setDeleting] = useState<string | null>(null);
 
-    useEffect(() => {
-        fetchProducts();
-    }, [storeId]);
+
 
     useEffect(() => {
         if (searchQuery) {
@@ -54,7 +52,7 @@ export default function ProductsPage() {
         }
     }, [searchQuery, products]);
 
-    const fetchProducts = async () => {
+    const fetchProducts = useCallback(async () => {
         try {
             const response = await fetch(`/api/stores/${storeId}/products`);
             const data = await response.json();
@@ -69,7 +67,11 @@ export default function ProductsPage() {
         } finally {
             setLoading(false);
         }
-    };
+    }, [storeId]);
+
+    useEffect(() => {
+        fetchProducts();
+    }, [fetchProducts]);
 
     const handleDelete = async (productId: string) => {
         if (!confirm("Are you sure you want to delete this product?")) return;

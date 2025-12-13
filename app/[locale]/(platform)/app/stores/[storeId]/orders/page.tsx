@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { useRouter, useParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -56,11 +56,9 @@ export default function OrdersPage() {
     const [statusFilter, setStatusFilter] = useState("all");
     const [processingOrderId, setProcessingOrderId] = useState<string | null>(null);
 
-    useEffect(() => {
-        fetchOrders();
-    }, [storeId, searchQuery, statusFilter]);
 
-    const fetchOrders = async () => {
+
+    const fetchOrders = useCallback(async () => {
         try {
             let url = `/api/stores/${storeId}/orders?`;
             if (searchQuery) url += `search=${encodeURIComponent(searchQuery)}&`;
@@ -78,7 +76,11 @@ export default function OrdersPage() {
         } finally {
             setLoading(false);
         }
-    };
+    }, [storeId, searchQuery, statusFilter]);
+
+    useEffect(() => {
+        fetchOrders();
+    }, [fetchOrders]);
 
     const handleApproveOrder = async (orderId: string) => {
         setProcessingOrderId(orderId);

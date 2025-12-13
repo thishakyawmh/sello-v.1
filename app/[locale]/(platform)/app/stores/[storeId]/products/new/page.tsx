@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useRouter, useParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -65,11 +65,7 @@ export default function NewProductPage() {
     const canUseAI = hasAIDescription(userPlan);
     const planInfo = getPlanDisplayInfo(userPlan);
 
-    useEffect(() => {
-        fetchPlanAndProducts();
-    }, [storeId]);
-
-    const fetchPlanAndProducts = async () => {
+    const fetchPlanAndProducts = useCallback(async () => {
         try {
             const [planRes, storeRes] = await Promise.all([
                 fetch("/api/user/plan"),
@@ -100,7 +96,11 @@ export default function NewProductPage() {
         } finally {
             setPageLoading(false);
         }
-    };
+    }, [storeId]);
+
+    useEffect(() => {
+        fetchPlanAndProducts();
+    }, [fetchPlanAndProducts]);
 
     const handleAddVariant = () => {
         if (!newVariant.name) {
@@ -329,19 +329,19 @@ export default function NewProductPage() {
                                 </CardDescription>
                             </div>
                             <Badge variant="outline">
-                                {formData.images.length}/{planLimits.maxImagesPerProduct}
+                                {(formData.images?.length || 0)}/{planLimits.maxImagesPerProduct}
                             </Badge>
                         </div>
                     </CardHeader>
                     <CardContent>
                         <ImageUpload
-                            value={formData.images}
+                            value={formData.images || []}
                             onChange={handleImageChange}
                             endpoint="productImages"
                             multiple
                             maxFiles={planLimits.maxImagesPerProduct}
                         />
-                        {formData.images.length >= planLimits.maxImagesPerProduct && userPlan !== "enterprise" && (
+                        {(formData.images?.length || 0) >= planLimits.maxImagesPerProduct && userPlan !== "enterprise" && (
                             <div className="flex items-start gap-2 mt-4 p-3 bg-amber-50 dark:bg-amber-950/30 rounded-lg text-amber-800 dark:text-amber-200">
                                 <AlertCircle className="w-5 h-5 flex-shrink-0 mt-0.5" />
                                 <p className="text-sm">

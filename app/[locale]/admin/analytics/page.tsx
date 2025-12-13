@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
     BarChart3,
@@ -80,11 +80,7 @@ export default function AdminAnalyticsPage() {
     const [loading, setLoading] = useState(true);
     const [timeframe, setTimeframe] = useState<'7d' | '30d' | '90d'>('30d');
 
-    useEffect(() => {
-        fetchAnalytics();
-    }, [timeframe]);
-
-    const fetchAnalytics = async () => {
+    const fetchAnalytics = useCallback(async () => {
         try {
             setLoading(true);
             const response = await fetch(`/api/admin/analytics?timeframe=${timeframe}`);
@@ -96,7 +92,11 @@ export default function AdminAnalyticsPage() {
         } finally {
             setLoading(false);
         }
-    };
+    }, [timeframe]);
+
+    useEffect(() => {
+        fetchAnalytics();
+    }, [fetchAnalytics]);
 
     if (loading || !analytics) {
         return (

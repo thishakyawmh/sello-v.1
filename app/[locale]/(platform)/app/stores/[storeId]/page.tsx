@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { useRouter, useParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -30,14 +30,9 @@ export default function StoreDetailPage() {
     });
     const [loading, setLoading] = useState(true);
 
-    useEffect(() => {
-        if (storeId) {
-            fetchStore();
-            fetchUserPlan();
-        }
-    }, [storeId]);
 
-    const fetchStore = async () => {
+
+    const fetchStore = useCallback(async () => {
         try {
             const response = await fetch(`/api/stores/${storeId}`);
             const data = await response.json();
@@ -56,9 +51,9 @@ export default function StoreDetailPage() {
         } finally {
             setLoading(false);
         }
-    };
+    }, [storeId, router]);
 
-    const fetchUserPlan = async () => {
+    const fetchUserPlan = useCallback(async () => {
         try {
             const response = await fetch("/api/user/plan");
             const data = await response.json();
@@ -68,7 +63,14 @@ export default function StoreDetailPage() {
         } catch (error) {
             console.error("Error fetching user plan:", error);
         }
-    };
+    }, []);
+
+    useEffect(() => {
+        if (storeId) {
+            fetchStore();
+            fetchUserPlan();
+        }
+    }, [storeId, fetchStore, fetchUserPlan]);
 
     const handleAddProduct = () => {
         const productCheck = canAddProduct(userPlan, stats.productCount);
