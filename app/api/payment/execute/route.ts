@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/lib/db";
-import Order from "@/models/order";
+import Order, { PaymentStatus, OrderStatus } from "@/models/order";
 import Store from "@/models/store";
 import Cart from "@/models/cart";
 
@@ -16,13 +16,13 @@ export async function POST(req: NextRequest) {
             return NextResponse.json({ success: false, error: "Order not found" }, { status: 404 });
         }
 
-        if (order.paymentStatus === 'paid') {
+        if (order.paymentStatus === PaymentStatus.PAID) {
             return NextResponse.json({ success: false, error: "Order already paid" }, { status: 400 });
         }
 
         // Update Order
-        order.paymentStatus = 'paid';
-        order.status = 'processing';
+        order.paymentStatus = PaymentStatus.PAID;
+        order.status = OrderStatus.PROCESSING;
         order.paymentMethod = paymentMethod;
         await order.save();
 

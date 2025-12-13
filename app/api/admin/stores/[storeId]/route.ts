@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/admin-utils";
 import { connectDB } from "@/lib/db";
-import Store from "@/models/store";
+import Store, { IStore } from "@/models/store";
 import Product from "@/models/product";
 import Order from "@/models/order";
 
@@ -21,7 +21,7 @@ export async function GET(
 
         await connectDB();
 
-        const store = await Store.findById(storeId).lean();
+        const store = await Store.findById(storeId).lean() as IStore | null;
 
         if (!store) {
             return NextResponse.json(

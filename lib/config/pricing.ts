@@ -294,6 +294,7 @@ export const Credits = {
     price: string;
     priceId: string;
     variantId: string;
+    credits: number;
   }[],
 };
 

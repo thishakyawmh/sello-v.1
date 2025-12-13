@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/admin-utils";
 import { connectDB } from "@/lib/db";
-import Store from "@/models/store";
+import Store, { IStore } from "@/models/store";
 import Product from "@/models/product";
 import Order from "@/models/order";
 
@@ -38,7 +38,7 @@ export async function GET(request: NextRequest) {
             .sort({ createdAt: -1 })
             .skip(skip)
             .limit(limit)
-            .lean();
+            .lean() as unknown as IStore[];
 
         // Enrich with counts and revenue
         const enrichedStores = await Promise.all(

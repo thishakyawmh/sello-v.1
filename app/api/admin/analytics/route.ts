@@ -2,8 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/admin-utils";
 import { connectDB } from "@/lib/db";
 import User from "@/models/user";
-import Store from "@/models/store";
-import Product from "@/models/product";
+import Store, { IStore } from "@/models/store";
+import Product, { IProduct } from "@/models/product";
 import Order from "@/models/order";
 
 export async function GET(request: NextRequest) {
@@ -85,7 +85,7 @@ export async function GET(request: NextRequest) {
 
         const topStores = await Promise.all(
             topStoresData.map(async (item) => {
-                const store = await Store.findById(item._id).lean();
+                const store = await Store.findById(item._id).lean() as IStore | null;
                 return {
                     name: store?.name || 'Unknown Store',
                     revenue: item.revenue,
@@ -110,7 +110,7 @@ export async function GET(request: NextRequest) {
 
         const topProducts = await Promise.all(
             topProductsData.map(async (item) => {
-                const product = await Product.findById(item._id).lean();
+                const product = await Product.findById(item._id).lean() as IProduct | null;
                 return {
                     name: product?.name || 'Unknown Product',
                     sales: item.sales,
@@ -126,11 +126,14 @@ export async function GET(request: NextRequest) {
             .populate('storeId', 'name')
             .lean();
 
-        const recentActivity = recentOrders.map(order => ({
-            type: 'order',
-            description: `New order ${order.orderNumber} from ${order.storeId?.name || 'Unknown Store'}`,
-            timestamp: order.createdAt
-        }));
+        const recentActivity = recentOrders.map(order => {
+            const populatedStore = order.storeId as unknown as { name?: string } | null;
+            return {
+                type: 'order',
+                description: `New order ${order.orderNumber} from ${populatedStore?.name || 'Unknown Store'}`,
+                timestamp: order.createdAt
+            };
+        });
 
         const analytics = {
             revenue: {
