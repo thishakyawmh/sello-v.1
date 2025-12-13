@@ -1,5 +1,3 @@
-import { FooterLinkTypes } from "@/components/landing/footer-link";
-
 /**
  * SITE CONFIGURATION
  * Update these values to customize your application
@@ -7,6 +5,15 @@ import { FooterLinkTypes } from "@/components/landing/footer-link";
 
 /** The name of your application */
 export const SiteName = "Sello";
+
+/**
+ * Footer link type definition
+ */
+export interface FooterLinkTypes {
+  label: string;
+  href: string;
+  external?: boolean;
+}
 
 /**
  * Main site settings interface
