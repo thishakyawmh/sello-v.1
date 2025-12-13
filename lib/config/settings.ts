@@ -40,7 +40,7 @@ export const SiteSettings: SiteSettingsType = {
   name: "Sello",
   logoUrlLight: "/static/images/sello-logo-light.png",
   logoUrlDark: "/static/images/sello-logo-dark.png",
-  defaultTheme: "light",
+  defaultTheme: "system",
   domainName: "sello.online",
   domainUrl:
     process.env.NODE_ENV === "development"

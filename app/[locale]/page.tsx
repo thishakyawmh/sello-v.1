@@ -3,6 +3,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { ThemeToggle } from "@/components/theme-toggle";
 import Link from "next/link";
 import { useUser, UserButton } from "@clerk/nextjs";
 import { useRouter } from "next/navigation";
@@ -154,6 +155,7 @@ export default function LandingPage() {
                         </Link>
                     </div>
                     <div className="flex items-center gap-4">
+                        <ThemeToggle />
                         {isLoaded && isSignedIn ? (
                             <div className="flex items-center gap-4">
                                 <Link href={dashboardLink}>
