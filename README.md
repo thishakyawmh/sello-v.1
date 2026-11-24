@@ -111,3 +111,16 @@ Optimized for Vercel deployment:
 ## License
 
 MIT License
+
+
+## Initial administrator provisioning
+
+The `/api/setup/admin` endpoint no longer promotes the currently signed-in user automatically. It accepts only a POST request with the server-only `x-admin-bootstrap-secret` header, requires an authenticated Clerk account, and refuses to run once an administrator already exists.
+
+1. Set a random `ADMIN_BOOTSTRAP_SECRET` of at least 32 characters in the deployment environment.
+2. Sign in to Clerk with the intended first administrator account.
+3. Send a POST request to `/api/setup/admin` with the `x-admin-bootstrap-secret` header.
+4. Confirm the initial administrator was created.
+5. **Remove `ADMIN_BOOTSTRAP_SECRET` from the deployment environment immediately.**
+
+The environment diagnostics endpoint is admin-only and reports whether variables are present without returning their values. Never send environment values or secret contents to the browser.
