@@ -73,6 +73,19 @@ export default function MockPaymentPage() {
         }
     };
 
+    if (process.env.NODE_ENV === "production") {
+        return (
+            <div className="min-h-screen flex items-center justify-center p-6 text-center">
+                <Card className="max-w-md">
+                    <CardHeader>
+                        <CardTitle>Mock payment unavailable</CardTitle>
+                        <CardDescription>Use the configured payment provider to complete a real order. This demo payment screen is disabled in production.</CardDescription>
+                    </CardHeader>
+                </Card>
+            </div>
+        );
+    }
+
     if (loading) {
         return (
             <div className="flex items-center justify-center min-h-screen bg-gray-50">
