@@ -14,7 +14,11 @@ export async function GET(req: NextRequest) {
     // Check if request is from authorized source (optional security)
     const authHeader = req.headers.get("authorization");
     const expectedToken = process.env.HEALTH_CHECK_TOKEN;
-    
+
+    if (process.env.NODE_ENV === "production" && !expectedToken) {
+      return NextResponse.json({ error: "Health check authentication is not configured" }, { status: 503 });
+    }
+
     if (expectedToken && authHeader !== `Bearer ${expectedToken}`) {
       return NextResponse.json(
         { error: "Unauthorized" },
@@ -46,7 +50,7 @@ export async function GET(req: NextRequest) {
       {
         status: "critical",
         message: "Rate limiting system error",
-        error: (error as Error).message,
+        error: "Internal health check error",
       },
       { status: 500 }
     );
