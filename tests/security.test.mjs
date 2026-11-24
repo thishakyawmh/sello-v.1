@@ -56,7 +56,8 @@ test("order summaries and invoices require authentication and owner/admin author
     assert.match(route, /order\.userId !== userId/);
     assert.match(route, /Cache-Control.*private, no-store/);
   }
-  assert.match(checkoutOrder, /select\("_id orderNumber userId storeId createdAt status paymentStatus paymentMethod pricing\.total"\)/);
+  assert.match(checkoutOrder, /select\("_id orderNumber userId storeId createdAt status paymentStatus paymentMethod pricing\.total customerInfo\.address"\)/);
+  assert.match(checkoutOrder, /store: store \? \{ name: store.name \} : null/);
 });
 
 test("production health endpoints fail closed without their token", () => {
