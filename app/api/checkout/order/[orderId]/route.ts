@@ -3,6 +3,7 @@ import mongoose from "mongoose";
 import { auth } from "@clerk/nextjs/server";
 import { connectDB } from "@/lib/db";
 import Order from "@/models/order";
+import Store from "@/models/store";
 import { isAdmin } from "@/lib/admin-utils";
 
 export async function GET(_req: NextRequest, { params }: { params: Promise<{ orderId: string }> }) {
@@ -19,7 +20,7 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ ord
 
     await connectDB();
     const order = await Order.findById(orderId)
-      .select("_id orderNumber userId storeId createdAt status paymentStatus paymentMethod pricing.total")
+       .select("_id orderNumber userId storeId createdAt status paymentStatus paymentMethod pricing.total customerInfo.address")
       .lean();
 
     if (!order) {
@@ -30,6 +31,8 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ ord
     if (!admin && order.userId !== userId) {
       return NextResponse.json({ success: false, error: "Order not found" }, { status: 404 });
     }
+
+    const store = await Store.findById(order.storeId).select("name").lean();
 
     return NextResponse.json({
       success: true,
@@ -42,6 +45,8 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ ord
         paymentStatus: order.paymentStatus,
         paymentMethod: order.paymentMethod,
         pricing: { total: order.pricing?.total ?? 0 },
+        customerInfo: { address: order.customerInfo?.address },
+        store: store ? { name: store.name } : null,
       },
     }, { headers: { "Cache-Control": "private, no-store" } });
   } catch (error) {
