@@ -70,3 +70,15 @@ test("unsafe unfinished payment and email endpoints are disabled", () => {
   assert.match(createIntent, /status: 410/);
   assert.match(resendRoute, /status: 410/);
 });
+
+
+const planRequests = read("../app/api/admin/plan-requests/route.ts");
+
+test("plan request moderation uses database-backed admin role and bounded inputs", () => {
+  assert.match(planRequests, /await isAdmin\(\)/);
+  assert.doesNotMatch(planRequests, /publicMetadata\?\.role/);
+  assert.match(planRequests, /limit > 100/);
+  assert.match(planRequests, /8 \* 1024/);
+  assert.match(planRequests, /mongoose\.Types\.ObjectId\.isValid/);
+  assert.match(planRequests, /findOneAndUpdate/);
+});
