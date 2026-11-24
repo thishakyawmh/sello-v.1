@@ -20,7 +20,7 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ ord
 
     await connectDB();
     const order = await Order.findById(orderId)
-       .select("_id orderNumber userId storeId createdAt status paymentStatus paymentMethod pricing.total customerInfo.address")
+      .select("_id orderNumber userId storeId createdAt status paymentStatus paymentMethod pricing.total customerInfo.address")
       .lean();
 
     if (!order) {
@@ -32,7 +32,11 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ ord
       return NextResponse.json({ success: false, error: "Order not found" }, { status: 404 });
     }
 
-    const store = await Store.findById(order.storeId).select("name").lean();
+    // findById returns one document or null; keep that shape explicit for TS.
+    const store = await Store.findById(order.storeId)
+      .select("name")
+      .lean()
+      .exec() as { name?: string } | null;
 
     return NextResponse.json({
       success: true,
