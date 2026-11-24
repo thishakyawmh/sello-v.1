@@ -76,7 +76,11 @@ export async function POST(req: NextRequest) {
     // Check if request is from authorized source (optional security)
     const authHeader = req.headers.get("authorization");
     const expectedToken = process.env.HEALTH_CHECK_TOKEN;
-    
+
+    if (process.env.NODE_ENV === "production" && !expectedToken) {
+      return NextResponse.json({ error: "Health check authentication is not configured" }, { status: 503 });
+    }
+
     if (expectedToken && authHeader !== `Bearer ${expectedToken}`) {
       return NextResponse.json(
         { error: "Unauthorized" },
