@@ -4,7 +4,7 @@ import { auth } from "@clerk/nextjs/server";
 import { connectDB } from "@/lib/db";
 import PlanChangeRequest from "@/models/plan-change-request";
 import User from "@/models/user";
-import { getPlanById } from "@/lib/config/pricing";
+import { getPlanById, type PlanType } from "@/lib/config/pricing";
 import { isAdmin } from "@/lib/admin-utils";
 
 const noStore = { "Cache-Control": "no-store" };
@@ -119,7 +119,7 @@ export async function PUT(request: NextRequest) {
 
     const action = String(body.action);
     if (action === "approve") {
-      const planInfo = getPlanById(String(planRequest.requestedPlan));
+      const planInfo = getPlanById(String(planRequest.requestedPlan) as PlanType);
       if (!planInfo) {
         return NextResponse.json({ success: false, error: "Requested plan is invalid" }, { status: 400, headers: noStore });
       }
