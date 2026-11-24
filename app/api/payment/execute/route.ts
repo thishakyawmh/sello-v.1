@@ -64,7 +64,12 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: false, error: "Order not found or no longer payable" }, { status: 404 });
     }
 
-    const store = await Store.findById(order.storeId).select("slug").lean();
+    // findById returns one document or null; keep that shape explicit for TS.
+    const store = await Store.findById(order.storeId)
+      .select("slug")
+      .lean()
+      .exec() as { slug?: string } | null;
+
     if (!store) {
       return NextResponse.json({ success: false, error: "Store not found" }, { status: 404 });
     }
