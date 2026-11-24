@@ -105,7 +105,8 @@ export function checkEnvironmentVariables(): EnvCheckResult {
       
       return {
         ...variable,
-        value,
+        // Report presence only. Never serialize secret environment values to the browser.
+        value: undefined,
         isSet,
         category: categoryKey,
       };
