@@ -1,23 +1,51 @@
 import { NextRequest, NextResponse } from "next/server";
+import mongoose from "mongoose";
+import { auth } from "@clerk/nextjs/server";
 import { connectDB } from "@/lib/db";
 import Order from "@/models/order";
+import { isAdmin } from "@/lib/admin-utils";
 
-export async function GET(req: NextRequest, { params }: { params: Promise<{ orderId: string }> }) {
-    try {
-        const { orderId } = await params;
-        await connectDB();
+export async function GET(_req: NextRequest, { params }: { params: Promise<{ orderId: string }> }) {
+  const { userId } = await auth();
+  if (!userId) {
+    return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
+  }
 
-        const order = await Order.findById(orderId);
-        if (!order) {
-            return NextResponse.json({ success: false, error: "Order not found" }, { status: 404 });
-        }
-
-        return NextResponse.json({
-            success: true,
-            data: order
-        });
-    } catch (error) {
-        console.error("Error fetching order:", error);
-        return NextResponse.json({ success: false, error: "Internal Server Error" }, { status: 500 });
+  try {
+    const { orderId } = await params;
+    if (!mongoose.Types.ObjectId.isValid(orderId)) {
+      return NextResponse.json({ success: false, error: "Order not found" }, { status: 404 });
     }
+
+    await connectDB();
+    const order = await Order.findById(orderId)
+      .select("_id orderNumber userId storeId createdAt status paymentStatus paymentMethod pricing.total")
+      .lean();
+
+    if (!order) {
+      return NextResponse.json({ success: false, error: "Order not found" }, { status: 404 });
+    }
+
+    const admin = await isAdmin();
+    if (!admin && order.userId !== userId) {
+      return NextResponse.json({ success: false, error: "Order not found" }, { status: 404 });
+    }
+
+    return NextResponse.json({
+      success: true,
+      data: {
+        _id: order._id,
+        orderNumber: order.orderNumber,
+        storeId: order.storeId,
+        createdAt: order.createdAt,
+        status: order.status,
+        paymentStatus: order.paymentStatus,
+        paymentMethod: order.paymentMethod,
+        pricing: { total: order.pricing?.total ?? 0 },
+      },
+    }, { headers: { "Cache-Control": "private, no-store" } });
+  } catch (error) {
+    console.error("Order summary lookup failed:", error);
+    return NextResponse.json({ success: false, error: "Unable to retrieve order" }, { status: 500 });
+  }
 }
