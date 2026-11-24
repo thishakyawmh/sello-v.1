@@ -36,6 +36,12 @@ export const config = {
  * @returns Response indicating success or failure of webhook processing
  */
 export const POST = withRateLimit(RATE_LIMIT_CONFIGS.WEBHOOK)(async (req: NextRequest) => {
+  // Fail closed if payment verification is not configured.
+  if (!webhookSecret) {
+    logger.error("Stripe webhook secret is not configured");
+    return NextResponse.json({ error: "Payment webhook is not configured" }, { status: 503 });
+  }
+
   // Check if Stripe is configured
   if (!stripe) {
     logger.error("Stripe is not configured - missing STRIPE_SECRET_KEY environment variable");
@@ -62,7 +68,7 @@ export const POST = withRateLimit(RATE_LIMIT_CONFIGS.WEBHOOK)(async (req: NextRe
     logger.info("Webhook signature verified successfully", { eventType: event.type });
   } catch (error) {
     const err = error as Error;
-    logger.error("Webhook signature verification failed", err, { signature: signature?.slice(0, 20) + '...' });
+    logger.error("Webhook signature verification failed", err);
     return NextResponse.json({ error: "Invalid webhook signature" }, { status: 400 });
   }
 
