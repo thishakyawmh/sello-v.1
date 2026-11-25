@@ -8,7 +8,6 @@ export interface IVariant {
 }
 
 export interface IProduct extends Document {
-    _id: string;
     name: string;
     description: string;
     price: number;
