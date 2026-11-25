@@ -15,7 +15,8 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+      - name: Install dependencies from the refreshed lockfile
+        run: npm ci
       - name: Report dependency audit findings (non-blocking during remediation)
         shell: bash
         run: |
@@ -56,3 +57,7 @@ jobs:
       - run: npm test
       - run: npx eslint app/api/setup/admin/route.ts app/api/setup/env-check/route.ts app/api/webhook/stripe/route.ts app/api/payment/execute/route.ts 'app/api/checkout/order/[orderId]/route.ts' 'app/api/public/invoice/[orderId]/route.ts' app/api/health/database/route.ts app/api/health/rate-limits/route.ts app/api/admin/plan-requests/route.ts lib/env-checker.ts
       - run: npx tsc --noEmit
+      - name: Build production application
+        env:
+          NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: pk_test_Y2xlcmsuZXhhbXBsZS5jb20k
+        run: npm run build
