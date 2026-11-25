@@ -14,7 +14,11 @@ export async function GET(req: NextRequest) {
     // Check if request is from authorized source (optional security)
     const authHeader = req.headers.get("authorization");
     const expectedToken = process.env.HEALTH_CHECK_TOKEN;
-    
+
+    if (process.env.NODE_ENV === "production" && !expectedToken) {
+      return NextResponse.json({ error: "Health check authentication is not configured" }, { status: 503 });
+    }
+
     if (expectedToken && authHeader !== `Bearer ${expectedToken}`) {
       return NextResponse.json(
         { error: "Unauthorized" },
@@ -47,7 +51,7 @@ export async function GET(req: NextRequest) {
       {
         status: "unhealthy",
         message: "Database health check failed",
-        error: (error as Error).message,
+        error: "Internal health check error",
         details: {
           readyState: 0,
           host: "unknown",
@@ -72,7 +76,11 @@ export async function POST(req: NextRequest) {
     // Check if request is from authorized source (optional security)
     const authHeader = req.headers.get("authorization");
     const expectedToken = process.env.HEALTH_CHECK_TOKEN;
-    
+
+    if (process.env.NODE_ENV === "production" && !expectedToken) {
+      return NextResponse.json({ error: "Health check authentication is not configured" }, { status: 503 });
+    }
+
     if (expectedToken && authHeader !== `Bearer ${expectedToken}`) {
       return NextResponse.json(
         { error: "Unauthorized" },

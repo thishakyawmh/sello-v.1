@@ -111,3 +111,28 @@ Optimized for Vercel deployment:
 ## License
 
 MIT License
+
+
+## Initial administrator provisioning
+
+The `/api/setup/admin` endpoint no longer promotes the currently signed-in user automatically. It accepts only a POST request with the server-only `x-admin-bootstrap-secret` header, requires an authenticated Clerk account, and refuses to run once an administrator already exists.
+
+1. Set a random `ADMIN_BOOTSTRAP_SECRET` of at least 32 characters in the deployment environment.
+2. Sign in to Clerk with the intended first administrator account.
+3. Send a POST request to `/api/setup/admin` with the `x-admin-bootstrap-secret` header.
+4. Confirm the initial administrator was created.
+5. **Remove `ADMIN_BOOTSTRAP_SECRET` from the deployment environment immediately.**
+
+The environment diagnostics endpoint is admin-only and reports whether variables are present without returning their values. Never send environment values or secret contents to the browser.
+
+
+## Security notes added during the audit
+
+- The initial-admin bootstrap endpoint is one-time and requires `ADMIN_BOOTSTRAP_SECRET`; remove that secret immediately after provisioning the first admin.
+- Environment diagnostics require an admin account and return only whether each variable is set, never the variable value.
+- Database and rate-limit health endpoints require `HEALTH_CHECK_TOKEN` in production.
+- The mock payment endpoint is disabled in production. `ALLOW_MOCK_PAYMENTS=true` is for local development only and must never be enabled in production.
+- The legacy arbitrary-amount Stripe PaymentIntent endpoint and unfinished Resend endpoint return `410 Gone`.
+- Order summaries and invoice records require a signed-in Clerk user who owns the order or a platform admin. Guest-order invoice access is not supported by this endpoint yet.
+
+Before production, verify every payment path end-to-end using provider webhooks. Never mark an order paid based solely on a browser request; payment state must be confirmed by the payment provider's signed webhook.

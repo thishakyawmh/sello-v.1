@@ -1,0 +1,58 @@
+name: Sello V1 Security CI
+
+on:
+  pull_request:
+    branches: [main, master]
+  push:
+    branches: [main, master, "security/**"]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Report dependency audit findings (non-blocking during remediation)
+        shell: bash
+        run: |
+          npm audit --json > /tmp/npm-audit-all.json || true
+          npm audit --omit=dev --json > /tmp/npm-audit-production.json || true
+          node <<'NODE'
+          const fs = require('node:fs');
+          for (const [label, file] of [
+            ['ALL DEPENDENCIES', '/tmp/npm-audit-all.json'],
+            ['PRODUCTION DEPENDENCIES', '/tmp/npm-audit-production.json'],
+          ]) {
+            console.log('\\n### ' + label);
+            let report;
+            try { report = JSON.parse(fs.readFileSync(file, 'utf8')); }
+            catch (error) {
+              console.log('Could not parse npm audit output:', error.message);
+              continue;
+            }
+            if (!report.vulnerabilities) {
+              console.log('No vulnerability details returned. Audit metadata:', JSON.stringify(report.metadata || report.error || {}));
+              continue;
+            }
+            console.log('Counts:', JSON.stringify(report.metadata?.vulnerabilities || {}));
+            for (const [name, item] of Object.entries(report.vulnerabilities)) {
+              console.log(JSON.stringify({
+                package: name,
+                severity: item.severity,
+                direct: item.isDirect,
+                installedRange: item.range,
+                fixAvailable: item.fixAvailable,
+                advisories: (item.via || []).filter(v => typeof v === 'object').map(v => ({
+                  title: v.title, url: v.url, range: v.range
+                }))
+              }));
+            }
+          }
+          NODE
+      - run: npm test
+      - run: npx eslint app/api/setup/admin/route.ts app/api/setup/env-check/route.ts app/api/webhook/stripe/route.ts app/api/payment/execute/route.ts 'app/api/checkout/order/[orderId]/route.ts' 'app/api/public/invoice/[orderId]/route.ts' app/api/health/database/route.ts app/api/health/rate-limits/route.ts app/api/admin/plan-requests/route.ts lib/env-checker.ts
+      - run: npx tsc --noEmit
