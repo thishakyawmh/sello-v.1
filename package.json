@@ -75,5 +75,11 @@
     "eslint-config-next": "^15.5.29",
     "tailwindcss": "^4",
     "typescript": "^5"
+  },
+  "overrides": {
+    "@effect/platform": "0.97.1",
+    "effect": "3.22.1",
+    "minimatch": "11.0.1",
+    "postcss": "8.5.33"
   }
 }
