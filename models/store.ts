@@ -1,7 +1,6 @@
 import mongoose, { Schema, Document } from "mongoose";
 
 export interface IStore extends Document {
-  _id: string;
   name: string;
   description: string;
   slug: string; // Unique URL identifier (e.g., "johns-store")
