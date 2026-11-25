@@ -64,14 +64,14 @@
     "uploadthing": "^7.7.4"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3",
+    "@eslint/eslintrc": "^3.3.7",
     "@tailwindcss/postcss": "^4",
     "@types/bcryptjs": "^2.4.6",
     "@types/js-cookie": "^3.0.6",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "eslint": "^9",
+    "eslint": "^9.39.4",
     "eslint-config-next": "^15.5.29",
     "tailwindcss": "^4",
     "typescript": "^5"
@@ -79,7 +79,8 @@
   "overrides": {
     "@effect/platform": "0.97.1",
     "effect": "3.22.1",
-    "minimatch": "11.0.1",
-    "postcss": "8.5.33"
+    "postcss": "8.5.33",
+    "@typescript-eslint/parser": "8.72.2",
+    "@typescript-eslint/typescript-estree": "8.72.2"
   }
 }
