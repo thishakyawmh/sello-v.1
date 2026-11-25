@@ -1,0 +1,36 @@
+name: Refresh dependency lockfile
+
+on:
+  push:
+    branches:
+      - security/lock-admin-bootstrap-and-env-check
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-lockfile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: security/lock-admin-bootstrap-and-env-check
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Resolve compatible dependency updates
+        run: npm install --package-lock-only --ignore-scripts
+      - name: Apply non-breaking npm security fixes
+        run: npm audit fix --package-lock-only --ignore-scripts || true
+      - name: Commit refreshed lockfile
+        run: |
+          if git diff --quiet -- package-lock.json; then
+            echo "Lockfile is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json
+          git commit -m "security: refresh dependency lockfile"
+          git push origin HEAD:security/lock-admin-bootstrap-and-env-check
