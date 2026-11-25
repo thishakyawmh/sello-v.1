@@ -13,7 +13,7 @@
   },
   "dependencies": {
     "@clerk/elements": "^0.23.82",
-    "@clerk/nextjs": "^6.35.5",
+    "@clerk/nextjs": "^6.39.3",
     "@clerk/themes": "^2.4.36",
     "@lemonsqueezy/lemonsqueezy.js": "^4.0.0",
     "@portabletext/react": "^3.2.1",
@@ -44,11 +44,11 @@
     "clsx": "^2.1.1",
     "framer-motion": "^12.4.7",
     "jose": "^6.1.3",
-    "js-cookie": "^3.0.5",
+    "js-cookie": "^3.0.6",
     "lucide-react": "^0.477.0",
-    "mongoose": "^8.11.0",
-    "next": "15.5.9",
-    "next-intl": "^3.26.5",
+    "mongoose": "^8.24.7",
+    "next": "15.5.29",
+    "next-intl": "^4.16.2",
     "next-themes": "^0.4.4",
     "posthog-js": "^1.258.2",
     "posthog-node": "^5.6.0",
@@ -72,7 +72,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "^15.5.6",
+    "eslint-config-next": "^15.5.29",
     "tailwindcss": "^4",
     "typescript": "^5"
   }
